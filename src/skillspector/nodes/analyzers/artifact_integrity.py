@@ -90,6 +90,8 @@ def _is_ae5_config_artifact(normalized_path: str, content: str) -> bool:
     if not normalized_path.endswith(_AE5_CONFIG_SUFFIXES):
         return False
     return _AE5_CONFIG_SEMANTIC_KEY.search(content) is not None
+
+
 _RUNTIME_CHECK_INTERVAL_CHARS = 4096
 _ALLOWED_FORMAT_CHARACTERS = frozenset({"\n", "\r", "\t"})
 _LETTER_SPACING_SECURITY_TERMS = (

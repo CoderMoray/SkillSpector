@@ -161,9 +161,7 @@ def test_ae5_flags_oversized_command_bearing_config_artifacts(
         ("config.yaml", "values:\n  - ordinary-data\n" + " " * 200),
     ],
 )
-def test_ae5_ignores_oversized_plain_data_config(
-    monkeypatch, path: str, content: str
-) -> None:
+def test_ae5_ignores_oversized_plain_data_config(monkeypatch, path: str, content: str) -> None:
     monkeypatch.setattr(artifact_integrity, "MAX_PYTHON_AST_SOURCE_CHARS", 100)
     result = artifact_integrity.node(
         {
